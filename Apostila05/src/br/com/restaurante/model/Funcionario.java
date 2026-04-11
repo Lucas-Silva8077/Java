@@ -8,11 +8,24 @@ public class Funcionario {
     private double salario;
     private char sexo;
 
-    double calcularPlr(){
-        return 0;
+    public String retornaSalario(){
+        return formataReal(salario);
     }
 
-    void colocarEmFerias(){
+    public String exibirPlr(){
+        double plr = calcularPlr();
+        return formataReal(plr);
+    }
+    private String formataReal(double valor){
+        return "R$ " + valor;
+    }
+
+    public double calcularPlr(){
+        return salario * 3;
+    }
+
+    public void colocarEmFerias(){
+        this.ativo = false;
 
     }
 
